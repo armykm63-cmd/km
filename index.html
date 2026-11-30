@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memoir of Respect & Honor | Shri Keshav Mazumdar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090707;
+            --bg-card: #140e0d;
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #996515;
+            --saffron: #FF9933;
+            --white: #FFFFFF;
+            --green: #138808;
+            --text-main: #f5f2eb;
+            --text-muted: #b8afa6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+                radial-gradient(circle at 50% 100%, rgba(153, 101, 21, 0.1) 0%, transparent 50%);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Top Indian Tricolor Accent Bar */
+        .tricolor-bar {
+            height: 5px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--saffron) 0%, var(--saffron) 33.33%, var(--white) 33.33%, var(--white) 66.66%, var(--green) 66.66%, var(--green) 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.8);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Header */
+        header {
+            text-align: center;
+            padding: 90px 20px 45px;
+        }
+
+        .emblem-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.28em;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2.1rem, 4.8vw, 3.8rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff5d6 0%, #d4af37 50%, #aa771c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+            color: var(--text-muted);
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin: 32px auto;
+            max-width: 420px;
+        }
+
+        .divider span {
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+        }
+
+        .divider-diamond {
+            width: 10px;
+            height: 10px;
+            background: var(--gold-primary);
+            transform: rotate(45deg);
+            box-shadow: 0 0 12px var(--gold-primary);
+        }
+
+        /* Full-Size Plaque Showcase Section */
+        .plaque-showcase {
+            padding: 20px 0 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .plaque-frame {
+            position: relative;
+            width: 100%;
+            max-width: 1050px;
+            padding: 14px;
+            background: linear-gradient(145deg, #2a1d15, #120b09);
+            border: 2px solid rgba(212, 175, 55, 0.55);
+            border-radius: 16px;
+            box-shadow: 
+                0 30px 80px rgba(0, 0, 0, 0.9),
+                0 0 50px rgba(212, 175, 55, 0.18);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .plaque-frame:hover {
+            box-shadow: 
+                0 35px 90px rgba(0, 0, 0, 0.95),
+                0 0 70px rgba(212, 175, 55, 0.28);
+        }
+
+        .plaque-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 10px;
+            cursor: zoom-in;
+        }
+
+        .zoom-hint {
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: var(--gold-primary);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            opacity: 0.85;
+            transition: opacity 0.2s;
+        }
+
+        .zoom-hint:hover {
+            opacity: 1;
+        }
+
+        /* Citation & Tribute Section */
+        .citation-section {
+            padding: 40px 0 70px;
+        }
+
+        .citation-card {
+            background: linear-gradient(180deg, rgba(28, 19, 17, 0.9) 0%, rgba(16, 11, 10, 0.95) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            padding: clamp(30px, 5vw, 60px);
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        .citation-header {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        .citation-header h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-primary);
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            margin-bottom: 10px;
+        }
+
+        .authority-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .authority-box {
+            background: rgba(212, 175, 55, 0.05);
+            border-left: 3px solid var(--gold-primary);
+            padding: 20px 24px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .authority-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--gold-primary);
+            margin-bottom: 6px;
+        }
+
+        .authority-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+
+        .authority-sub {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .citation-body {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.25rem, 2.1vw, 1.5rem);
+            line-height: 1.85;
+            color: var(--text-main);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .citation-body p {
+            margin-bottom: 22px;
+        }
+
+        .highlight-gold {
+            color: var(--gold-light);
+            font-weight: 700;
+        }
+
+        .motto-banner {
+            margin-top: 40px;
+            text-align: center;
+            padding: 24px;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.14), transparent);
+            border-top: 1px solid rgba(212, 175, 55, 0.35);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .motto-banner p {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            color: var(--gold-light);
+            margin: 0;
+        }
+
+        /* Interactive Tribute Counter / Respect Button */
+        .salute-section {
+            text-align: center;
+            padding: 20px 0 80px;
+        }
+
+        .salute-btn {
+            background: linear-gradient(135deg, #d4af37 0%, #996515 100%);
+            color: #090707;
+            border: none;
+            padding: 16px 38px;
+            font-family: 'Cinzel', serif;
+            font-size: 1.05rem;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .salute-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        .salute-btn:active {
+            transform: translateY(0);
+        }
+
+        .salute-message {
+            margin-top: 18px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            color: var(--gold-light);
+            min-height: 32px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .salute-message.visible {
+            opacity: 1;
+        }
+
+        /* Fullscreen Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.96);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            cursor: zoom-out;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 96vw;
+            max-height: 94vh;
+            object-fit: contain;
+            border: 2px solid var(--gold-primary);
+            border-radius: 8px;
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.25);
+        }
+
+        .close-lightbox {
+            position: fixed;
+            top: 24px;
+            right: 32px;
+            color: var(--gold-light);
+            font-size: 2.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            background: rgba(20, 14, 13, 0.8);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--gold-primary);
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 20px;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--gold-primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tricolor-bar"></div>
+
+    <header class="container">
+        <div class="emblem-subtitle">Satyameva Jayate &bull; Tribute to National Service</div>
+        <h1>MEMOIR OF RESPECT &amp; HONOR</h1>
+        <p class="hero-tagline">
+            Presented to <strong>Shri Keshav Mazumdar</strong> for his relentless and pioneering efforts in the protection, safety, and defense of our brave soldiers.
+        </p>
+        <div class="divider">
+            <span></span>
+            <div class="divider-diamond"></div>
+            <span></span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Full Size Photo Showcase -->
+        <section class="plaque-showcase">
+            <div class="plaque-frame" onclick="openLightbox()">
+                <img src="photo.jpg" alt="Memoir of Respect & Honor Commemorative Plaque Presented to Shri Keshav Mazumdar">
+            </div>
+            <div class="zoom-hint" onclick="openLightbox()">
+                &#128269; Click plaque to inspect in full-screen high resolution
+            </div>
+        </section>
+
+        <!-- Official Citation Text -->
+        <section class="citation-section">
+            <div class="citation-card">
+                <div class="citation-header">
+                    <h2>Official Commemorative Citation</h2>
+                </div>
+
+                <div class="authority-grid">
+                    <div class="authority-box">
+                        <div class="authority-label">Conferred On Behalf Of</div>
+                        <div class="authority-title">GOVERNOR OF MIZORAM</div>
+                        <div class="authority-sub">General (Dr) Vijay Kumar Singh, PVSM, AVSM, YSM (Retd)</div>
+                    </div>
+                    <div class="authority-box">
+                        <div class="authority-label">In Association With</div>
+                        <div class="authority-title">MINISTRY OF SOCIAL JUSTICE AND EMPOWERMENT</div>
+                        <div class="authority-sub">Government of India &bull; Dated 01.07.2024</div>
+                    </div>
+                </div>
+
+                <div class="citation-body">
+                    <p>
+                        This commemorative plaque is dedicated to <span class="highlight-gold">Shri Keshav Mazumdar</span>, an extraordinary officer whose pathbreaking <span class="highlight-gold">'Project Army XXI'</span> intelligence advisory systems have provided vital, life-saving protection to soldiers in ops, base, and transit.
+                    </p>
+                    <p>
+                        His singlehanded efforts, authorship of military field manuals, and combat intelligence frameworks have significantly enhanced the safety, resilience, and operational efficacy of our armed forces, ensuring that those who defend our nation are themselves protected.
+                    </p>
+                    <p>
+                        A tribute to a lifetime of silent, invaluable service to the protectors of our motherland.
+                    </p>
+                </div>
+
+                <div class="motto-banner">
+                    <p>DEDICATED TO THE PROTECTION OF OUR SOLDIERS</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Respect Section -->
+        <section class="salute-section">
+            <button class="salute-btn" onclick="payRespect()">PAY RESPECT &amp; SALUTE</button>
+            <div id="saluteMessage" class="salute-message"></div>
+        </section>
+    </main>
+
+    <!-- Fullscreen Image Lightbox -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <div class="close-lightbox" onclick="closeLightbox()">&times;</div>
+        <img src="photo.jpg" alt="Full Size Commemorative Plaque">
+    </div>
+
+    <footer>
+        <p>In Honor of <span>Shri Keshav Mazumdar</span> &bull; Jai Hind</p>
+    </footer>
+
+    <script>
+        function openLightbox() {
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+
+        function payRespect() {
+            const msg = document.getElementById('saluteMessage');
+            msg.textContent = "With deepest gratitude and highest respect to Shri Keshav Mazumdar. Jai Hind!";
+            msg.classList.add('visible');
+        }
+    </script>
+
+</body>
+</html>
